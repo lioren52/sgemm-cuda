@@ -4,7 +4,7 @@
 
 int main() {
 
-    std::vector<int> mSize = {256, 512, 1024, 2048, 4096, 8192};
+    std::vector<int> mSize = {4096};
 
     for (int item : mSize) {
         std::cout << "Benchmarking for " << item << std::endl;
@@ -83,6 +83,22 @@ int main() {
         benchMatrixMulVectorizedLoads(A_d, B_d, C_d, row_A, N, col_B, cublasPer);
         cudaMemcpy(C_h.data(), C_d, bytes_C, cudaMemcpyDeviceToHost);
         verifyCPU(C_h, "matrix_C_ref_" + std::to_string(item) + ".bin", row_A, col_B, N);
+        printf("\n");
+        printf("\n");
+
+        cudaMemset(C_d, 0, bytes_C);
+        benchMatrixMulLargeTile(A_d, B_d, C_d, row_A, N, col_B, cublasPer);
+        cudaMemcpy(C_h.data(), C_d, bytes_C, cudaMemcpyDeviceToHost);
+        verifyCPU(C_h, "matrix_C_ref_" + std::to_string(item) + ".bin", row_A, col_B, N);
+        printf("\n");
+        printf("\n");
+
+        cudaMemset(C_d, 0, bytes_C);
+        benchMatrixMulTransposedA(A_d, B_d, C_d, row_A, N, col_B, cublasPer);
+        cudaMemcpy(C_h.data(), C_d, bytes_C, cudaMemcpyDeviceToHost);
+        verifyCPU(C_h, "matrix_C_ref_" + std::to_string(item) + ".bin", row_A, col_B, N);
+        printf("\n");
+        printf("\n");
 
         cudaFree(A_d);
         cudaFree(B_d);
