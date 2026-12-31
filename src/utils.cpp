@@ -34,7 +34,7 @@ void verifyCPU(const std::vector<float>& C_gpu, std::string ref_file, int row_A,
 void loadBinaryWeights(std::string filename, std::vector<float>& vec) {
     std::ifstream in(filename, std::ios::binary);
     if (!in) {
-        printf("FATAL ERROR: Could not find %s. Did you run the generator?\n", filename);
+        printf("FATAL ERROR: Could not find %s. Did you run the generator?\n", filename.c_str());
         exit(1);
     }
     
