@@ -65,10 +65,9 @@ void cublasRef(float *A_d, float *B_d, float *C_d, int& row_A, int& N, int& col_
     printf("Max GFLOPs: %f\n", maxG);
     cublasPer = (float)medianG;
 
-    cudaDeviceProp prop;
-    cudaGetDeviceProperties(&prop, 0);
-
-    int clock_mhz = prop.clockRate / 1000;
+    int clock_khz = 0;
+    cudaDeviceGetAttribute(&clock_khz, cudaDevAttrClockRate, 0);
+    int clock_mhz = clock_khz / 1000;
 
     printf("\n");
     printf("Clock Stats\n");
